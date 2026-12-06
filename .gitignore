@@ -105,3 +105,23 @@ __pycache__/
 # Secrets — non commitare mai
 .env
 .env.*
+
+# Android build & local
+android-app/.gradle/
+android-app/**/build/
+android-app/local.properties
+android-app/*.keystore
+android-app/*.apk
+
+# Backup locali del sito
+dist-backup-*/
+
+# Screenshot e dump di lavoro
+atleti-db3k-fullpage.png
+fb_athletes_post_response.json
+fb_athletes_post_verified.json
+fb_single_post.json
+
+# Area di lavoro locale (export/quarantena)
+archive/
+.scratch/
