@@ -1,0 +1,209 @@
+/* Lightbox overlay */
+.db3k-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.97);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  overscroll-behavior: contain;
+}
+
+.db3k-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.db3k-lightbox__content {
+  position: relative;
+  max-width: 95vw;
+  max-height: 95vh;
+  transform: scale(0.9);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  /* Nav buttons are absolute to .db3k-lightbox, but ensure content doesn't clip them */
+  isolation: isolate;
+}
+
+.db3k-lightbox.open .db3k-lightbox__content {
+  transform: scale(1);
+}
+
+.db3k-lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: 90vh;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.db3k-lightbox__video {
+  display: block;
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: 4px;
+  background: #000;
+}
+
+/* Navigation buttons — high contrast, always visible */
+.db3k-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 10001;
+}
+
+.db3k-lightbox__nav:hover {
+  background: var(--ducati-red, #CC0000);
+  border-color: #ffffff;
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: 0 6px 16px rgba(204, 0, 0, 0.4);
+}
+
+.db3k-lightbox__nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.db3k-lightbox__nav:focus {
+  outline: 3px solid var(--ducati-red, #CC0000);
+  outline-offset: 3px;
+}
+
+.db3k-lightbox__nav svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 3;
+  stroke: #ffffff;
+  fill: none;
+}
+
+.db3k-lightbox__nav--prev {
+  left: 1rem;
+}
+
+.db3k-lightbox__nav--next {
+  right: 1rem;
+}
+
+/* Close button — high contrast */
+.db3k-lightbox__close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  z-index: 10001;
+}
+
+.db3k-lightbox__close:hover {
+  background: var(--ducati-red, #CC0000);
+  border-color: #ffffff;
+  transform: scale(1.1);
+}
+
+.db3k-lightbox__close svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 3;
+  stroke: #ffffff;
+  fill: none;
+}
+
+/* Counter */
+.db3k-lightbox__counter {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+  z-index: 10001;
+}
+
+/* Caption */
+.db3k-lightbox__caption {
+  position: fixed;
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  white-space: pre-wrap;
+  z-index: 10001;
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .db3k-lightbox__nav {
+    width: 48px;
+    height: 48px;
+  }
+
+  .db3k-lightbox__nav--prev {
+    left: 0.5rem;
+  }
+
+  .db3k-lightbox__nav--next {
+    right: 0.5rem;
+  }
+
+  .db3k-lightbox__close {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .db3k-lightbox,
+  .db3k-lightbox__content {
+    transition: none;
+  }
+}

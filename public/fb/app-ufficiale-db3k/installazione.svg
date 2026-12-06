@@ -1,0 +1,60 @@
+<svg width="400" height="225" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .app-text { font-family: Arial, sans-serif; font-size: 36px; font-weight: bold; fill: #fff; text-anchor: middle; }
+      .ver-text { font-family: Arial, sans-serif; font-size: 14px; fill: #fff; text-anchor: middle; opacity: 0.9; }
+    </style>
+  </defs>
+
+  <!-- Sfondo rosso Ducati -->
+  <rect width="400" height="225" fill="#c60c2d" rx="25"/>
+
+  <!-- Telefono -->
+  <rect x="50" y="12" width="300" height="200" fill="#111" rx="22"/>
+  <rect x="50" y="12" width="300" height="200" fill="none" stroke="#333" stroke-width="2" rx="22"/>
+
+  <!-- Notch/fotocamera -->
+  <rect x="180" y="12" width="40" height="12" fill="#000" rx="6"/>
+
+  <!-- Schermo -->
+  <rect x="62" y="35" width="276" height="170" fill="#000" rx="12"/>
+
+  <!-- DB3K Icona grande al centro dello schermo -->
+  <g transform="translate(200, 120)">
+    <!-- Cerchio rosso pulsante -->
+    <circle cx="0" cy="0" r="55" fill="#fff" opacity="0.15">
+      <animate attributeName="r" values="55;60;55" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.15;0.25;0.15" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="50" fill="#fff" opacity="0.1">
+      <animate attributeName="r" values="50;55;50" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.1;0.2;0.1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Cerchio rosso principale -->
+    <circle cx="0" cy="0" r="48" fill="#c60c2d">
+      <animate attributeName="r" values="48;50;48" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Testo DB3K -->
+    <text x="0" y="10" class="app-text">DB3K</text>
+    <text x="0" y="40" class="ver-text">ver 2.0</text>
+    
+    <!-- Particelle animate attorno -->
+    <g fill="#fff" opacity="0.6">
+      <circle cx="70" cy="-60" r="4">
+        <animateTransform attributeName="transform" type="rotate" values="0 0 0; 360 0 0" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-70" cy="60" r="3">
+        <animateTransform attributeName="transform" type="rotate" values="0 0 0; -360 0 0" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="60" cy="70" r="2">
+        <animateTransform attributeName="transform" type="rotate" values="0 0 0; 360 0 0" dur="3.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+
+</svg>

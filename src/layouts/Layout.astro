@@ -1,5 +1,6 @@
 ---
 import '../styles/tailwind.css';
+import '../styles/lightbox.css';
 
 interface Props {
   title?: string;
@@ -19,12 +20,14 @@ const siteUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://db3k-blog.pag
 const nav = [
   { label: 'Articoli', href: '/' },
   { label: 'Pillole', href: '/pillole/' },
+  { label: 'Atleti', href: '/atleti/' },
   { label: 'Album', href: '/albums/' },
+  { label: 'Sponsor', href: '/sponsor/' },
   { label: 'Reel', href: '/reels/' },
+  { label: 'App', href: '/download/' },
   { label: 'Tag', href: '/tags/' },
   { label: 'Chi siamo', href: '/chi-siamo/' },
   { label: 'Contatti', href: '/contatti/' },
-  { label: 'App', href: '/app/' },
   { label: 'Feed RSS', href: '/rss.xml' },
 ];
 ---
@@ -35,6 +38,9 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="google-site-verification" content="VsU77y5C8dy-R3XWL7IRA0dGRpRiGq7QdNge5xQmStI" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#CC0000" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="DB3K — Diario di Bordo" href={new URL('/rss.xml', siteOrigin).href} />
     <title>{pageTitle}</title>
@@ -66,6 +72,14 @@ const nav = [
       description: siteDescription,
       inLanguage: "it-IT",
     })} />
+
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168473480517499"
+      crossorigin="anonymous"
+    ></script>
+
     <slot name="head" />
   </head>
 
@@ -78,7 +92,8 @@ const nav = [
             DB<span class="text-ducati">3K</span>
           </span>
         </a>
-        <nav class="flex items-center gap-5 text-xs font-bold uppercase tracking-wider sm:gap-7">
+        <!-- Su schermi stretti il menu va a capo su una riga propria (order-3 + w-full) e le sue voci si dispongono su piu righe, invece di allargare la pagina. -->
+        <nav class="order-3 flex w-full min-w-0 flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-wider sm:order-none sm:w-auto sm:justify-start sm:gap-7">
           {nav.map((item) => {
             const active =
               item.href === '/'
@@ -138,13 +153,15 @@ const nav = [
     </script>
 
     <footer class="border-t border-lunar">
-      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-sm text-silver">
-        <p>© {new Date().getFullYear()} DB3K · Fatto con Astro + Tailwind CSS</p>
-        <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
-          <span class="inline-block h-4 w-4 bg-ducati"></span>
-          Ducati Red #CC0000
-        </p>
-        <p class="text-sm text-silver"><a href="/rss.xml" class="underline hover:text-ducati">Feed RSS</a></p>
+      <div class="mx-auto max-w-5xl px-6 py-8">
+        <div class="mt-8 flex max-w-5xl flex-wrap items-center justify-between gap-3 text-sm text-silver">
+          <p>© {new Date().getFullYear()} DB3K · Fatto con Astro + Tailwind CSS</p>
+          <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+            <span class="inline-block h-4 w-4 bg-ducati"></span>
+            Ducati Red #CC0000
+          </p>
+          <p class="text-sm text-silver"><a href="/rss.xml" class="underline hover:text-ducati">Feed RSS</a></p>
+        </div>
       </div>
     </footer>
   </body>

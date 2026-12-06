@@ -1,0 +1,39 @@
+---
+import AtletaCard from './AtletaCard.astro';
+
+interface Props {
+  /** Array di atleti (già ordinati per order) */
+  atleti: any[];
+}
+
+const { atleti } = Astro.props;
+---
+
+<div class="mx-auto w-full max-w-5xl px-6 py-14" id="atleti">
+  <div class="mb-8 flex items-end justify-between gap-4">
+    <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
+      La Squadra<span class="text-ducati">.</span>
+    </h2>
+    <span class="badge badge-red mb-1">
+      {atleti.length} ATLETI
+    </span>
+  </div>
+
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {atleti.map((atleta) => (
+      <li>
+        <AtletaCard
+          name={atleta.data.name}
+          role={atleta.data.role}
+          category={atleta.data.category}
+          bio={atleta.data.bio}
+          photo={atleta.data.photo}
+          href={`/atleti/${atleta.id}/`}
+          palmares={atleta.data.palmares}
+          tags={atleta.data.tags}
+          birthYear={atleta.data.birthYear}
+        />
+      </li>
+    ))}
+  </ul>
+</div>

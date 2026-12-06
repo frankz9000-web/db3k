@@ -5,8 +5,7 @@
 	"name": "blog-db3k",
 	"pages_build_output_dir": "dist",
 	"kv_namespaces": [
-		{ "binding": "VISITS", "id": "8c05a06fd136427d9c8a1846c4bb440f" },
-		{ "binding": "PUSH_TOKENS", "id": "3e3626f5a9ab49a3aee77d6647505ab1" }
+		{ "binding": "VISITS", "id": "8c05a06fd136427d9c8a1846c4bb440f" }
 	],
 
 	"observability": {

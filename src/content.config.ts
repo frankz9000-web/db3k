@@ -31,4 +31,26 @@ const pillole = defineCollection({
   }),
 });
 
-export const collections = { posts, pillole };
+// Ciascun file .md dentro src/content/atleti/ è un profilo atleta.
+const atleti = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/atleti' }),
+  schema: z.object({
+    name: z.string(),
+    role: z.enum(['capitano', 'vice', 'presidente', 'gregario', 'sprinter', 'scalatore', 'fondista', 'allrounder', 'finisseur', 'giovane', 'sempre-verde', 'il-pirata']).optional(),
+    category: z.enum(['uomini', 'donne', 'giovanili', 'master']).optional(),
+    bio: z.string().optional(),
+    photo: z.string().optional(),
+    birthYear: z.number().int().optional(),
+    palmares: z.array(z.string()).optional(),
+    social: z.object({
+      instagram: z.string().url().optional(),
+      strava: z.string().url().optional(),
+      facebook: z.string().url().optional(),
+    }).optional(),
+    tags: z.array(z.string()).optional(),
+    /** Ordine di visualizzazione (più basso = prima) */
+    order: z.number().int().default(999),
+  }),
+});
+
+export const collections = { posts, pillole, atleti };

@@ -9,6 +9,9 @@ interface Props {
 
 const { page, publicDir } = Astro.props;
 const pillole = page.data;
+// Nella pagina /pillole/ l'H1 e quello dell'hero: il titolo della griglia resta h2.
+// Nelle pagine /pillole/page/N/ e invece l'unico titolo principale, quindi deve essere h1.
+const GridHeading = page.currentPage === 1 ? 'h2' : 'h1';
 
 function pageUrl(n: number) {
   return n === 1 ? '/pillole/' : `/pillole/page/${n}/`;
@@ -29,9 +32,9 @@ const categoryLabels: Record<string, string> = {
 
 <div class="mx-auto w-full max-w-5xl px-6 py-14" id="pillole">
   <div class="mb-8 flex items-end justify-between gap-4">
-    <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
+    <GridHeading class="text-3xl font-black tracking-tight sm:text-4xl">
       Pillole<span class="text-ducati">.</span>
-    </h2>
+    </GridHeading>
     <span class="badge badge-red mb-1">
       {page.total} PILL{page.lastPage > 1 ? ` · PAG. ${page.currentPage}/${page.lastPage}` : ''}
     </span>

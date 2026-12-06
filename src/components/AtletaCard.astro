@@ -1,0 +1,124 @@
+---
+import { ageCategoryLabel } from '../lib/ageCategory';
+
+interface Props {
+  name: string;
+  role?: string;
+  category?: string;
+  bio?: string;
+  photo?: string;
+  href: string;
+  palmares?: string[];
+  tags?: string[];
+  birthYear?: number;
+}
+
+const { name, role, category, bio, photo, href, palmares = [], tags = [], birthYear } = Astro.props;
+
+const roleLabels: Record<string, string> = {
+  capitano: '👑 Capitano',
+  vice: '👑 Vice',
+  presidente: '👑 Presidente',
+  gregario: '🤝 Gregario',
+  sprinter: '⚡ Sprinter',
+  scalatore: '🏔️ Scalatore',
+  fondista: '🏃 Fondista',
+  allrounder: '🔄 Allrounder',
+  finisseur: '🏁 Finisseur',
+  giovane: '🌱 Giovane',
+  'sempre-verde': '🌿 Sempre Verde',
+  'il-pirata': '🏴‍☠️ Il Pirata',
+};
+
+// Categoria d'età FCI (Master 1-10, Elite, Under 23, Junior, Giovanile)
+const ageCategory = birthYear ? ageCategoryLabel(birthYear) : undefined;
+
+const categoryLabels: Record<string, string> = {
+  uomini: 'Uomini',
+  donne: 'Donne',
+  giovanili: 'Giovanili',
+  master: 'Master',
+};
+
+const roleLabel = role ? roleLabels[role] ?? role : undefined;
+const categoryLabel = category ? categoryLabels[category] ?? category : undefined;
+---
+
+<article class="group surface-card overflow-hidden">
+  <a href={href} class="block">
+    {photo ? (
+      <div class="aspect-[4/5] bg-surface-elev overflow-hidden">
+        <img
+          src={photo}
+          alt={name}
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+    ) : (
+      <div class="aspect-[4/5] cover-ph">
+        <span class="wm text-4xl">DB<b>3K</b></span>
+      </div>
+    )}
+
+    <div class="p-5">
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        {roleLabel && (
+          <span class="badge badge-red !px-2 !py-0.5 text-[10px]">{roleLabel}</span>
+        )}
+        {categoryLabel && (
+          <span class="badge !px-2 !py-0.5 text-[10px]">{categoryLabel}</span>
+        )}
+        {ageCategory && (
+          <span class="badge badge-blue !px-2 !py-0.5 text-[10px]">{ageCategory}</span>
+        )}
+      </div>
+
+      <h2 class="text-lg font-extrabold leading-tight transition group-hover:text-ducati">
+        <span class="after:absolute after:inset-0">{name}</span>
+      </h2>
+
+      {bio && (
+        <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-silver">{bio}</p>
+      )}
+
+      {palmares.length > 0 && (
+        <div class="mt-3 pt-3 border-t border-lunar">
+          <p class="text-[11px] font-medium uppercase tracking-wider text-silver mb-1">
+            Palmarès recente
+          </p>
+          <ul class="space-y-1">
+            {palmares.slice(0, 2).map((p) => (
+              <li class="text-[11px] text-silver flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-ducati flex-shrink-0"></span>
+                <span class="line-clamp-1">{p}</span>
+              </li>
+            ))}
+            {palmares.length > 2 && (
+              <li class="text-[11px] text-ducati font-medium">
+                +{palmares.length - 2} altri risultati
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
+
+      <div class="mt-4 flex items-center justify-between border-t border-lunar pt-3.5">
+        <span class="text-[11px] font-medium uppercase tracking-wider text-silver">
+          {tags.slice(0, 2).map((t) => `#${t}`).join(' ')}
+        </span>
+        <span class="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-ducati">
+          Profilo <span aria-hidden="true" class="transition group-hover:translate-x-0.5">→</span>
+        </span>
+      </div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .badge-blue {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #93c5fd;
+  }
+</style>

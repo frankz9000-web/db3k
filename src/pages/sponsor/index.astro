@@ -1,0 +1,48 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Sponsors from '../../components/Sponsors.astro';
+---
+
+<Layout title="Sponsor — DB3K">
+  <section class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+    <header class="mb-14 text-center">
+      <h1 class="text-4xl font-black italic tracking-tight text-ink sm:text-6xl">
+        Sponsor<span class="text-ducati">.</span>
+      </h1>
+      <p class="mt-4 max-w-2xl mx-auto text-lg text-silver leading-relaxed">
+        Gli sponsor non sono solo sostenitori: sono parte della squadra. Il loro contributo rende possibile ogni trasferta, ogni iscrizione, ogni maglia nuova e ogni chilometro raccontato su queste pagine.
+      </p>
+    </header>
+
+    <div class="prose prose-invert max-w-none space-y-8 text-silver leading-relaxed">
+      <h2 class="text-2xl font-extrabold text-ink tracking-tight">Perché diventare sponsor di DB3K</h2>
+      <p>
+        Sostenere ASD «DRIZ Bikers 3000» significa associare il tuo marchio a una comunità attiva, appassionata e presente su tutto il territorio siciliano: gare di mountain bike, urban cross, raduni, allenamenti e racconti di stagione che raggiungono centinaia di appassionati attraverso il blog, i social e gli eventi dal vivo.
+      </p>
+      <p>
+        Il tuo logo avrà visibilità costante su <strong class="text-ink">db3k-blog.pages.dev</strong>, nella homepage e in questa pagina dedicata, con link diretto ai tuoi canali. Più di un banner: un legame con chi vive la bici ogni giorno.
+      </p>
+    </div>
+
+    <h2 class="text-3xl font-black italic tracking-tight text-ink mb-8 text-center sm:text-left">
+      I nostri sponsor<span class="text-ducati">.</span>
+    </h2>
+
+    <Sponsors />
+
+    <div class="mt-16 text-center">
+      <a
+        href="/contatti/"
+        class="inline-flex items-center gap-2 px-6 py-3 bg-ducati text-white font-bold rounded text-sm hover:bg-ducati-dark transition"
+      >
+        Diventa sponsor <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .prose { color: #9ca3af; }
+  .prose strong { color: #f3f4f6; }
+  .prose h2 { color: #f8f8f8; }
+</style>

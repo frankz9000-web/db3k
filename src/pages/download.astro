@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const APK_URL = 'https://db3k-blog.pages.dev/downloads/db3k-blog-app-v2.0.apk';
+const QR_URL = '/downloads/qr-download.png';
+const APP_VERSION = '2.0';
+---
+
+<Layout title="Download App DB3K">
+  <section class="mx-auto max-w-4xl px-6 py-16 text-center">
+    <h1 class="hero-title mb-6">Scarica App DB3K</h1>
+    <p class="text-lg text-silver mb-10">
+      L'app ufficiale di <strong>ASD DRIZ Bikers 3000</strong> — leggi il blog dal tuo telefono con WebView a tutto schermo, pull-to-refresh e link esterni nel browser.
+    </p>
+
+    <div class="mb-10">
+      <a
+        href={APK_URL}
+        download
+        class="inline-flex items-center justify-center gap-3 rounded-lg bg-ducati px-10 py-5 text-xl font-bold uppercase tracking-wider text-white transition hover:bg-ducati-dark shadow-lg"
+      >
+        📲 Scarica APK ver {APP_VERSION}
+      </a>
+      <p class="mt-3 text-sm text-silver">Versione {APP_VERSION} · Firmata DB3K Blog · 7,3 MB</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start justify-center mb-10">
+      <div class="flex flex-col items-center">
+        <h2 class="text-base font-bold text-ducati mb-3 uppercase tracking-wide">QR Code</h2>
+        <img
+          src={QR_URL}
+          alt="QR Code download app DB3K"
+          class="w-64 h-64 sm:w-80 sm:h-80 rounded-lg shadow-md bg-white p-2"
+        />
+        <p class="mt-2 text-xs text-silver">Inquadra con la fotocamera per scaricare</p>
+      </div>
+
+      <div class="text-left sm:text-center">
+        <h2 class="text-base font-bold text-ducati mb-3 uppercase tracking-wide">Come installare</h2>
+        <ol class="text-sm text-silver space-y-3 list-inside list-decimal">
+          <li>Tocca <strong>Scarica APK</strong> sopra.</li>
+          <li>Se richiesto, abilita <em>Installa app sconosciute</em> per il tuo browser.</li>
+          <li>Apri il file scaricato e tocca <strong>Installa</strong>.</li>
+          <li>L'app è firmata da <strong>DB3K Blog</strong> (certificato proprietario).</li>
+        </ol>
+      </div>
+    </div>
+
+    <a href="/" class="inline-flex items-center gap-2 text-ducati font-semibold hover:underline">← Torna alla home</a>
+  </section>
+</Layout>
+
+<style>
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-style: italic;
+    text-transform: uppercase;
+    color: #c60c2d;
+  }
+</style>

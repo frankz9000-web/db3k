@@ -1,0 +1,207 @@
+---
+// Sponsors section component
+// Usage: <Sponsors />
+
+const sponsors = [
+  {
+    name: 'Ducati Catania Official',
+    slug: 'ducati-catania',
+    logo: '/images/sponsors/ducati-catania.jpg',
+    url: 'https://www.facebook.com/ducaticataniaofficial',
+    description: 'Concessionaria ufficiale Ducati per Catania e provincia — la passione per le due ruote che incontra la nostra.',
+  },
+  {
+    name: 'Bonnici Officine',
+    slug: 'bonnici-officine',
+    logo: '/images/sponsors/bonnici-officine.jpg',
+    url: 'https://www.facebook.com/bonniciofficine',
+    description: 'Officina e punto di riferimento per la meccanica e la preparazione delle due ruote, al fianco della squadra in ogni stagione.',
+  },
+  {
+    name: 'Aloisio Pietro Gioielleria',
+    slug: 'aloisio-pietro-gioielli',
+    logo: '/images/sponsors/aloisio-pietro-gioielli.jpg',
+    url: 'https://www.facebook.com/AloisioPietroGioielli',
+    description: 'Gioielleria di San Giovanni la Punta e Riposto: eleganza e passione al servizio della squadra, con il cuore in Sicilia.',
+  },
+  {
+    name: 'Fattoria Alide',
+    slug: 'fattoria-alide',
+    logo: '/images/sponsors/fattoria-alide.jpg',
+    url: 'https://www.facebook.com/profile.php?id=61554765010345',
+    description: 'Sostegno concreto alla squadra, con il valore del territorio siciliano al fianco di ogni nostro traguardo.',
+  },
+  {
+    name: 'Bottaro Group Siracusa',
+    slug: 'bottaro-group-siracusa',
+    logo: '/images/sponsors/bottaro-group-siracusa.jpg',
+    url: 'https://www.facebook.com/BottaroGroupSiracusa',
+    description: 'Stabilimento Ce, pescherie e mercati del Sud Italia: un partner solido al fianco della squadra, dalla provincia di Siracusa.',
+  },
+  {
+    name: 'The Artemis Store - Riposto',
+    slug: 'artemis-riposto',
+    logo: '/images/sponsors/artemis-riposto.jpg',
+    url: 'https://www.facebook.com/ArtemisRiposto',
+    description: 'Store di Riposto al fianco della squadra: stile, passione e sostegno concreto per ogni traguardo.',
+  },
+  {
+    name: 'Nuovo Bar Spina',
+    slug: 'nuovo-bar-spina',
+    logo: '/images/sponsors/nuovo-bar-spina.jpg',
+    url: 'https://www.facebook.com/profile.php?id=100075902144356',
+    description: 'Il bar di riferimento per la squadra: energia e sostegno prima e dopo ogni uscita, con il cuore in Sicilia.',
+  },
+  {
+    name: 'Giesse Veste il Ciclismo',
+    slug: 'giesse-veste-il-ciclismo',
+    logo: '/images/sponsors/giesse-veste-il-ciclismo.jpg',
+    url: 'https://www.facebook.com/giessevesteilciclismo',
+    description: 'Fornitore ufficiale divisa DB3K: abbigliamento tecnico e stile per correre con i colori della squadra.',
+  },
+  {
+    name: 'Teloni Sampognaro',
+    slug: 'teloni-sampognaro',
+    logo: '/images/sponsors/teloni-sampognaro.png',
+    url: 'https://www.facebook.com/profile.php?id=61565413244600',
+    description: 'Oltre 60 anni in provincia di Catania: teloni centinati, impermeabili e in PVC per coperture e piscine, con prodotti di alta qualità.',
+  },
+  {
+    name: 'SPIVER Colorificio',
+    slug: 'spiver-colorificio',
+    logo: '/images/sponsors/spiver-colorificio.png',
+    url: 'https://www.facebook.com/SpiverOfficial',
+    description: 'Colorificio di Caltanissetta con la linea decorativa ARTHE: colore, stile e finiture di qualità al fianco della squadra.',
+  },
+];
+
+const [mainSponsor, ...otherSponsors] = sponsors;
+---
+
+<section id="sponsors" class="py-12 md:py-20 bg-surface/50 border-y border-lunar">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <header class="mb-10 text-center">
+      <h2 class="text-3xl font-black italic tracking-tight text-ink sm:text-4xl">
+        I nostri sponsor<span class="text-ducati">.</span>
+      </h2>
+      <p class="mt-4 max-w-2xl mx-auto text-silver leading-relaxed">
+        Gli sponsor sono la <strong class="text-ink">linfa vitale</strong> della squadra: sostengono trasferte, iscrizioni gare e abbigliamento tecnico.
+      </p>
+    </header>
+
+    <!-- Sponsor principale: Ducati Catania in evidenza -->
+    <article class="sponsor-main mb-12 md:mb-16 relative overflow-hidden rounded-xl border-2 border-ducati bg-gradient-to-b from-ducati/05 to-surface shadow-[0_0_40px_rgba(204,0,0,0.12)] hover:shadow-[0_0_60px_rgba(204,0,0,0.20)] transition-all duration-300 group">
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-ducati to-transparent"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_-10%,rgba(204,0,0,0.10),transparent_60%)] pointer-events-none"></div>
+      <div class="p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-6 md:gap-8">
+        <div class="flex-shrink-0 order-2 lg:order-1">
+          <div class="main-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ducati text-white text-[10px] font-black uppercase tracking-wider shadow-[0_4px_10px_rgba(204,0,0,0.4)]">
+            <span class="w-2 h-2 rounded-full bg-white opacity-80"></span>
+            SPONSOR PRINCIPALE
+          </div>
+          <div class="mt-6 flex items-center justify-center">
+            <div class="relative">
+              <div class="absolute inset-0 border border-ducati/30 rounded-lg"></div>
+              <img
+                src={mainSponsor.logo}
+                alt={mainSponsor.name}
+                width="160"
+                height="160"
+                loading="lazy"
+                class="relative z-10 rounded-lg bg-asphalt p-2 shadow-lg group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 order-1 lg:order-2 text-center lg:text-left mt-4 lg:mt-0">
+          <h3 class="text-2xl font-black italic text-ducati leading-tight mb-2">
+            {mainSponsor.name}
+          </h3>
+          <p class="text-silver leading-relaxed text-sm lg:text-base">
+            {mainSponsor.description}
+          </p>
+          <a
+            href={mainSponsor.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-ducati text-white text-xs font-bold rounded hover:bg-ducati-dark transition-colors"
+          >
+            Visita pagina <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Altri sponsor: griglia compatta -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4 items-start">
+      {otherSponsors.map((sponsor) => (
+        <article class="sponsor-card group">
+          <a
+            href={sponsor.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block"
+            aria-label={sponsor.name}
+          >
+            <div class="sponsor-logo-wrapper">
+              <img
+                src={sponsor.logo}
+                alt={sponsor.name}
+                width="120"
+                height="120"
+                loading="lazy"
+                class="sponsor-logo"
+              />
+            </div>
+          </a>
+          <div class="mt-2 text-center">
+            <h3 class="text-sm font-bold text-ink group-hover:text-ducati transition-colors leading-tight">
+              {sponsor.name}
+            </h3>
+            <p class="mt-1 text-xs text-silver leading-snug">
+              {sponsor.description}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sponsor-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.75rem 0.5rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .sponsor-card:hover {
+    border-color: var(--ducati-red);
+  }
+
+  .sponsor-logo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 64px;
+    background: var(--bg-asphalt);
+    border-radius: 2px;
+    padding: 0.4rem;
+    overflow: hidden;
+  }
+
+  .sponsor-logo {
+    object-fit: contain;
+    width: auto;
+    height: 56px;
+    filter: contrast(1);
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .sponsor-card:hover .sponsor-logo {
+    filter: contrast(1.05) brightness(1.05);
+    transform: scale(1.05);
+  }
+</style>

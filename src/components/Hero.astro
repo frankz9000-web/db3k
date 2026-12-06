@@ -1,4 +1,6 @@
 ---
+import MeteoWidget from '../components/MeteoWidget.astro';
+
 interface Props {
   imageSrc?: string;
   imageAlt?: string;
@@ -37,15 +39,18 @@ const {
     </p>
 
     <div class="hero-actions">
-      <a href="#diario" class="btn btn-primary">Ultimi articoli ↓</a>
-      <a
-        href="https://www.facebook.com/drizbikers3000"
-        target="_blank"
-        rel="noreferrer"
-        class="btn btn-secondary"
-      >
-        Pagina Facebook <span aria-hidden="true">↗</span>
-      </a>
+      <div class="hero-cta-group">
+        <a href="#diario" class="btn btn-primary">Ultimi articoli ↓</a>
+        <a
+          href="https://www.facebook.com/drizbikers3000"
+          target="_blank"
+          rel="noreferrer"
+          class="btn btn-secondary"
+        >
+          Pagina Facebook <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <MeteoWidget citta="Catania" />
     </div>
 
     <!-- Barra Crew di Fondazione -->
@@ -187,6 +192,14 @@ const {
     flex-wrap: wrap;
     gap: 0.85rem;
     margin-bottom: 2.75rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
   }
 
   .btn {

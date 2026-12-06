@@ -20,6 +20,10 @@ Regole:
 - Se compare "Another astro dev server is already running", la porta 4321 è già occupata: o il server è già attivo (usarlo) o lanciare `npx astro dev stop` prima di riprovare.
 - Il log di riferimento è `astro-dev.log`; crash reali (stack trace) non si sono mai verificati — solo avvio lento e port-in-use.
 
+## Modifiche ai contenuti
+
+- **Prima di applicare qualsiasi modifica ai file del progetto** (post in `src/posts/`, schede in `src/content/`, componenti, configurazioni): proporre la modifica in chat (cosa cambia, prima/dopo) e **attendere il consenso esplicito dell'utente** prima di scrivere. Nessuna modifica live senza approvazione.
+
 ## Build e deploy
 
 ```bash

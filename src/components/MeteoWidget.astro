@@ -1,0 +1,157 @@
+---
+interface Props {
+  citta?: string;
+}
+const { citta = 'Catania' } = Astro.props;
+
+const LAT = 37.5079;
+const LON = 15.0831;
+
+let tempAttuale: number | null = null;
+let codeAttuale: number | null = null;
+
+try {
+  const res = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weathercode&timezone=Europe/Rome`,
+    { signal: AbortSignal.timeout(8000) }
+  );
+  if (!res.ok) throw new Error('meteo non disponibile');
+  const data = await res.json();
+
+  if (data.current?.temperature_2m !== undefined) {
+    tempAttuale = Math.round(data.current.temperature_2m);
+    codeAttuale = data.current.weathercode;
+  }
+} catch {
+  // fallback silenzioso: valori restano null
+}
+
+function icona(code: number | null): string {
+  if (code === null) return '☁️';
+  if (code === 0) return '☀️';
+  if ([1, 2, 3].includes(code)) return '🌤️';
+  if ([45, 48].includes(code)) return '🌫️';
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return '🌧️';
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return '❄️';
+  if ([95, 96, 99].includes(code)) return '⛈️';
+  return '☁️';
+}
+
+function descrizione(code: number | null): string {
+  if (code === null) return 'dati non disponibili';
+  if (code === 0) return 'cielo sereno';
+  if (code === 1) return 'prevalentemente sereno';
+  if (code === 2) return 'parzialmente nuvoloso';
+  if (code === 3) return 'nuvoloso';
+  if ([45, 48].includes(code)) return 'nebbia';
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return 'pioggia';
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return 'neve';
+  if ([95, 96, 99].includes(code)) return 'temporale';
+  return 'nuvoloso';
+}
+
+function consiglio(t: number | null, c: number | null): string {
+  if (t === null) return 'Meteo non disponibile al momento.';
+
+  const pioggia = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c ?? -1);
+  const neve = [71, 73, 75, 77, 85, 86].includes(c ?? -1);
+  const sereno = c === 0 || c === 1;
+  const nuvoloso = [2, 3].includes(c ?? -1);
+
+  if (neve) {
+    return `Con ${t}°C e neve, oggi meglio restare a casa.`;
+  }
+  if (pioggia) {
+    if (t < 10) {
+      return `Pioggia e freddo (${t}°C): esci solo con l'antipioggia.`;
+    }
+    return `Pioggia in arrivo: meglio rimandare o portare l'antipioggia.`;
+  }
+  if (sereno) {
+    if (t >= 20) {
+      return `Sole e ${t}°C: giornata perfetta per uscire.`;
+    }
+    if (t >= 10) {
+      return `Splende il sole con ${t}°C: ottimo per una uscita.`;
+    }
+    return `Sole ma fresco (${t}°C): esci pure, copriti bene.`;
+  }
+  if (nuvoloso) {
+    if (t >= 15) {
+      return `Cielo nuvoloso ma mite (${t}°C): si può uscire.`;
+    }
+    return `Cielo coperto con ${t}°C: esci coperta/o, potrebbe rinfrescare.`;
+  }
+
+  return `Oggi a ${citta} ci sono ${t}°C: valuta tu se uscire.`;
+}
+---
+
+<div class="meteo-widget" aria-label="Meteo oggi a Catania">
+  <div class="meteo-header">
+    <span class="meteo-citta">{citta}</span>
+    <span class="meteo-temperatura">{tempAttuale !== null ? tempAttuale : '–'}°C</span>
+  </div>
+  <div class="meteo-condizione">
+    <span class="meteo-icona">{icona(codeAttuale)}</span>
+    <span class="meteo-testo">{tempAttuale !== null ? descrizione(codeAttuale) : 'non disponibile'}</span>
+  </div>
+  <div class="meteo-consiglio">
+    {consiglio(tempAttuale, codeAttuale)}
+  </div>
+</div>
+
+<style>
+  .meteo-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    background: rgba(20, 20, 22, 0.6);
+    backdrop-filter: blur(6px);
+    color: #F8F8F8;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    min-width: 210px;
+    max-width: 260px;
+  }
+
+  .meteo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .meteo-citta {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ducati-red, #CC0000);
+  }
+
+  .meteo-temperatura {
+    font-size: 1.5rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meteo-condizione {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #E4E4E7;
+  }
+
+  .meteo-icona {
+    font-size: 1.1rem;
+  }
+
+  .meteo-consiglio {
+    color: #A1A1AA;
+    font-size: 0.8rem;
+  }
+</style>

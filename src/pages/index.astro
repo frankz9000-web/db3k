@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import PostGrid from '../components/PostGrid.astro';
+import Sponsors from '../components/Sponsors.astro';
 import { getCollection } from 'astro:content';
 import path from 'node:path';
 
@@ -33,6 +34,8 @@ const page = {
 
 <Layout>
   <Hero />
+
+  <Sponsors />
 
   <PostGrid page={page} publicDir={publicDir} />
 </Layout>

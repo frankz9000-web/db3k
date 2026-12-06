@@ -79,7 +79,7 @@ node send-push.js "Titolo" "Messaggio" [URL]  # invio diretto (non interattivo)
 - **Endpoint live**: `https://db3k-blog.pages.dev/api/push/{register,unregister,list,send}` — Cloudflare **Pages Function** in `functions/api/push/[rest].ts` (parte della build statica, deployato con il sito).
 - **Token**: salvati in Cloudflare **KV** (`PUSH_TOKENS`, id in `wrangler.jsonc` root), TTL 30 giorni (l'app re-registra ad ogni apertura).
 - **Invio**: iOS → **Expo Push API** (`exp.host/--/api/v2/push/send`); Android → **FCM HTTP v1** (serve il secret `FCM_SERVICE_ACCOUNT_KEY_JSON` sul project Pages, già impostato).
-- **App** (`ios-app/`, `android-app/`): registrano il token in `POST /api/push/register` e leggono il feed RSS.
+- **Client**: le app mobile (fuori repo) registrano il token in `POST /api/push/register` e leggono il feed RSS.
 
 ### Setup (una volta sola — già fatto in questo project)
 

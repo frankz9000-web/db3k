@@ -14,7 +14,10 @@ export const GET = async () => {
   <channel>
     <title>DB3K — Diario di Bordo</title>
     <link>${site}</link>
-    <description>Gare, allenamenti e uscite DB3K in Sicilia.</description>`;
+    <atom:link rel="self" type="application/rss+xml" href="${site}/rss.xml" />
+    <description>Gare, allenamenti e uscite DB3K in Sicilia.</description>
+    <language>it-IT</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`;
 
   for (const post of items) {
     const link = `${site}/posts/${post.id}/`;
@@ -26,6 +29,6 @@ export const GET = async () => {
   xml += `\n  </channel>\n</rss>`;
 
   return new Response(xml, {
-    headers: { 'Content-Type': 'application/xml' },
+    headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' },
   });
 };

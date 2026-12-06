@@ -14,6 +14,10 @@ interface Props {
 
 const { page, publicDir } = Astro.props;
 const posts = page.data;
+// Nella home l'H1 e quello dell'hero: il titolo della griglia resta h2.
+// Nelle pagine /page/N/ e invece l'unico titolo principale, quindi deve essere h1
+// (evita pagine senza H1, che e un difetto SEO).
+const GridHeading = page.currentPage === 1 ? 'h2' : 'h1';
 
 // URL della pagina N (1 → '/', 2 → '/page/2/', ...)
 function pageUrl(n: number) {
@@ -26,9 +30,9 @@ const nextUrl = page.currentPage < page.lastPage ? pageUrl(page.currentPage + 1)
 
 <div class="mx-auto w-full max-w-5xl px-6 py-14" id="diario">
   <div class="mb-8 flex items-end justify-between gap-4">
-    <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
+    <GridHeading class="text-3xl font-black tracking-tight sm:text-4xl">
       Registro di bordo<span class="text-ducati">.</span>
-    </h2>
+    </GridHeading>
     <span class="badge badge-red mb-1">
       {page.total} ARTICOLI{page.lastPage > 1 ? ` · PAG. ${page.currentPage}/${page.lastPage}` : ''}
     </span>

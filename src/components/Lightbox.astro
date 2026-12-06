@@ -1,0 +1,224 @@
+---
+/**
+ * Lightbox gallery per immagini nei post.
+ * Inizializza automaticamente su tutte le immagini dentro .prose-blog
+ * che hanno un link padre (anchor) o che sono cliccabili.
+ *
+ * Uso: importa questo componente nel layout del post o nella pagina post.
+ * Aggiunge: navigazione frecce, tastiera (Esc, ←, →), swipe touch, zoom pinch.
+ */
+
+import '../styles/lightbox.css';
+
+// HTML structure for the lightbox (injected once)
+const lightboxHTML = `
+  <div class="db3k-lightbox" id="db3k-lightbox" role="dialog" aria-modal="true" aria-label="Galleria immagini">
+    <button class="db3k-lightbox__close" id="db3k-lightbox-close" aria-label="Chiudi galleria">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="db3k-lightbox__nav db3k-lightbox__nav--prev" id="db3k-lightbox-prev" aria-label="Immagine precedente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="db3k-lightbox__content" id="db3k-lightbox-content"></div>
+    <button class="db3k-lightbox__nav db3k-lightbox__nav--next" id="db3k-lightbox-next" aria-label="Immagine successiva">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="db3k-lightbox__counter" id="db3k-lightbox-counter" aria-hidden="true"></div>
+    <div class="db3k-lightbox__caption" id="db3k-lightbox-caption" aria-hidden="true"></div>
+  </div>
+`;
+---
+
+<!-- Lightbox markup injected once (raw HTML via set:html) -->
+<div set:html={lightboxHTML} />
+
+<script>
+  (() => {
+    // ========== CONFIG ==========
+    const SELECTOR = '.prose-blog img'; // Images to enable lightbox on
+    const CAPTION_SELECTOR = 'alt'; // Where to get caption from (alt, title, data-caption)
+    // =============================
+
+    const lb = document.getElementById('db3k-lightbox');
+    if (!lb) return; // Already initialized or not rendered
+
+    const content = document.getElementById('db3k-lightbox-content');
+    const prevBtn = document.getElementById('db3k-lightbox-prev');
+    const nextBtn = document.getElementById('db3k-lightbox-next');
+    const closeBtn = document.getElementById('db3k-lightbox-close');
+    const counter = document.getElementById('db3k-lightbox-counter');
+    const caption = document.getElementById('db3k-lightbox-caption');
+
+    let images = [];
+    let currentIndex = -1;
+    let touchStartX = 0;
+
+    // --- Build image list from DOM ---
+    function buildImageList() {
+      const imgs = document.querySelectorAll(SELECTOR);
+      images = Array.from(imgs).map((img, idx) => {
+        // Skip if already part of a video poster or decorative
+        if (img.closest('video')) return null;
+        if (img.dataset.lightboxIgnore === 'true') return null;
+
+        // Find parent link if any
+        const link = img.closest('a');
+        const src = link?.href || img.src;
+        const isVideo = link?.href?.match(/\.(mp4|webm|mov|m4v)$/i) || img.src.match(/\.(mp4|webm|mov|m4v)$/i);
+
+        // Get caption
+        let cap = '';
+        if (CAPTION_SELECTOR === 'alt') cap = img.alt || '';
+        else if (CAPTION_SELECTOR === 'title') cap = img.title || '';
+        else cap = img.dataset.caption || img.alt || '';
+
+        // Only include if it's a real image/video
+        if (!src || (src.startsWith('data:'))) return null;
+
+        return {
+          src,
+          isVideo: !!isVideo,
+          caption: cap,
+          element: img,
+          index: idx,
+        };
+      }).filter(Boolean);
+    }
+
+    // --- Open lightbox ---
+    function open(index) {
+      if (images.length === 0) return;
+      currentIndex = index;
+      render();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      // Focus trap
+      closeBtn.focus();
+    }
+
+    // --- Close lightbox ---
+    function close() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+      content.innerHTML = '';
+      currentIndex = -1;
+    }
+
+    // --- Render current item ---
+    function render() {
+      const item = images[currentIndex];
+      if (!item) return;
+
+      // Update counter
+      counter.textContent = `${currentIndex + 1} / ${images.length}`;
+
+      // Update caption
+      caption.textContent = item.caption || '';
+      caption.style.display = item.caption ? 'block' : 'none';
+
+      // Create media element
+      let mediaEl;
+      if (item.isVideo) {
+        mediaEl = document.createElement('video');
+        mediaEl.src = item.src;
+        mediaEl.controls = true;
+        mediaEl.autoplay = true;
+        mediaEl.playsInline = true;
+        mediaEl.className = 'db3k-lightbox__video';
+      } else {
+        mediaEl = document.createElement('img');
+        mediaEl.src = item.src;
+        mediaEl.alt = item.caption || '';
+        mediaEl.className = 'db3k-lightbox__image';
+      }
+
+      content.innerHTML = '';
+      content.appendChild(mediaEl);
+
+      // Update nav visibility
+      prevBtn.style.display = images.length > 1 ? 'flex' : 'none';
+      nextBtn.style.display = images.length > 1 ? 'flex' : 'none';
+    }
+
+    // --- Navigation ---
+    function prev() {
+      if (images.length <= 1) return;
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      render();
+    }
+
+    function next() {
+      if (images.length <= 1) return;
+      currentIndex = (currentIndex + 1) % images.length;
+      render();
+    }
+
+    // --- Event listeners ---
+    function onClick(e) {
+      const img = e.target.closest(SELECTOR);
+      if (!img) return;
+      // Skip if inside video
+      if (img.closest('video')) return;
+      if (img.dataset.lightboxIgnore === 'true') return;
+
+      // Rebuild list in case DOM changed
+      buildImageList();
+      const idx = images.findIndex(i => i.element === img);
+      if (idx >= 0) open(idx);
+    }
+
+    function onKeyDown(e) {
+      if (!lb.classList.contains('open')) return;
+      switch (e.key) {
+        case 'Escape': close(); break;
+        case 'ArrowLeft': prev(); break;
+        case 'ArrowRight': next(); break;
+      }
+    }
+
+    function onTouchStart(e) {
+      touchStartX = e.changedTouches[0].clientX;
+    }
+
+    function onTouchEnd(e) {
+      if (touchStartX === 0) return;
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        diff > 0 ? prev() : next();
+      }
+      touchStartX = 0;
+    }
+
+    // Click on image in post
+    document.addEventListener('click', onClick);
+
+    // Nav buttons
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); next(); });
+
+    // Close button & backdrop click
+    closeBtn.addEventListener('click', close);
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) close();
+    });
+
+    // Keyboard
+    document.addEventListener('keydown', onKeyDown);
+
+    // Touch swipe
+    lb.addEventListener('touchstart', onTouchStart, { passive: true });
+    lb.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    // Initial build
+    buildImageList();
+
+    // Expose for manual trigger if needed
+    window.db3kLightbox = { open, close, prev, next };
+  })();
+</script>

@@ -18,7 +18,6 @@ Che dire: ogni domenica ci regalate tante emozioni. Grazie e forza DB3K!
 ![](/fb/buona-sera-amici-delle-ruote-fb518667/nuova-cartella/714025019_1586104996851320_2115091391365935434_n.jpg)
 ![](/fb/buona-sera-amici-delle-ruote-fb518667/nuova-cartella/714204851_1586105026851317_1414375442093500993_n.jpg)
 ![](/fb/buona-sera-amici-delle-ruote-fb518667/nuova-cartella/714586177_1586105336851286_133056747715967522_n.jpg)
-![](/fb/buona-sera-amici-delle-ruote-fb518667/nuova-cartella/714793049_1586104970184656_4365405627493337142_n (1).jpg)
 ![](/fb/buona-sera-amici-delle-ruote-fb518667/nuova-cartella/714793049_1586104970184656_4365405627493337142_n.jpg)
 ![](/fb/buona-sera-amici-delle-ruote-fb518667/nuova-cartella/714853346_1586105393517947_1713635449283573998_n.jpg)
 ![](/fb/buona-sera-amici-delle-ruote-fb518667/nuova-cartella/715138272_1586105300184623_3979119562579981815_n.jpg)
