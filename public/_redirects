@@ -8,3 +8,6 @@
 /posts/notizie-dal-web/notizie-ciclismo-novembre-2026 / 301
 /posts/notizie-dal-web/notizie-ciclismo-ottobre-novembre-2026 / 301
 /posts/notizie-dal-web/notizie-vuelta-pogacar-ciclomercato-novembre-2026 / 301
+
+# Sitemap vecchia (manuale, rimossa) -> sitemap ufficiale Astro
+/sitemap.xml /sitemap-index.xml 301
