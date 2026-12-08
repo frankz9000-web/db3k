@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import PostGrid from '../components/PostGrid.astro';
 import Sponsors from '../components/Sponsors.astro';
+import SportsTeamJsonLd from '../components/SportsTeamJsonLd.astro';
 import { getCollection } from 'astro:content';
 import path from 'node:path';
 
@@ -33,6 +34,7 @@ const page = {
 ---
 
 <Layout>
+  <SportsTeamJsonLd />
   <Hero />
 
   <Sponsors />

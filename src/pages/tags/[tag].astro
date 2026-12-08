@@ -40,7 +40,7 @@ function dateLabel(d: Date): string {
     ) : (
       <div class="grid gap-2">
         {filteredPosts.map((post) => (
-          <a href={`/posts/${post.id}`} class="group flex items-center justify-between rounded-full border border-lunar bg-surface-elev px-4 py-3 transition hover:border-ducati/60">
+          <a href={`/posts/${post.id}/`} class="group flex items-center justify-between rounded-full border border-lunar bg-surface-elev px-4 py-3 transition hover:border-ducati/60">
             <span class="text-sm font-semibold tracking-wide text-ink transition group-hover:text-ducati">{post.data.title}</span>
             <time datetime={new Date(post.data.pubDate).toISOString()} class="shrink-0 text-[11px] tabular-nums text-silver">
               {dateLabel(new Date(post.data.pubDate))}

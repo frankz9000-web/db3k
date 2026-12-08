@@ -27,7 +27,7 @@ const tags = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
     ) : (
       <div class="grid gap-2">
         {tags.map(([tag, count]) => (
-          <a href={`/tags/${tag}`} class="group flex items-center justify-between rounded-full border border-lunar bg-surface-elev px-4 py-3 transition hover:border-ducati/60">
+          <a href={`/tags/${tag}/`} class="group flex items-center justify-between rounded-full border border-lunar bg-surface-elev px-4 py-3 transition hover:border-ducati/60">
             <span class="text-sm font-semibold tracking-wide text-ink transition group-hover:text-ducati"># {tag}</span>
             <span class="shrink-0 rounded-full border border-lunar bg-surface px-3 py-1.5 text-[11px] font-bold tabular-nums tracking-widest text-silver">{count} post</span>
           </a>

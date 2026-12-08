@@ -1,0 +1,67 @@
+---
+// JSON-LD schema.org SportsTeam per ASD DRIZ Bikers 3000.
+// Incluso in home e /chi-siamo (dove il contesto squadra è primario).
+const siteOrigin = (Astro.site ?? new URL('https://db3k-blog.pages.dev')).origin;
+
+const athletes = [
+  'Alessandro Calogero',
+  'Antonioenelli Gambitta',
+  'Claudio Alessi',
+  'Cristian Bruno',
+  'Daniele Scuto',
+  'Domenico Bonanno',
+  'Pepito Chiarenza',
+  'Peppe Arena',
+  'Rosario Di Como',
+  'Seby Sapienza',
+  'Zappulla Giuseppe',
+];
+
+const sportsTeamLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsTeam',
+  '@id': `${siteOrigin}/#team`,
+  name: 'DB3K — ASD DRIZ Bikers 3000',
+  alternateName: 'DRIZ Bikers 3000',
+  sport: 'Mountain biking',
+  url: siteOrigin,
+  logo: new URL('/icon-512.png', siteOrigin).href,
+  image: new URL('/og-default.png', siteOrigin).href,
+  foundingLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Catania',
+      addressRegion: 'Sicilia',
+      addressCountry: 'IT',
+    },
+  },
+  location: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Catania',
+      addressRegion: 'Sicilia',
+      addressCountry: 'IT',
+    },
+  },
+  memberOf: {
+    '@type': 'Organization',
+    name: 'Federazione Ciclistica Italiana',
+    url: 'https://www.federciclismo.it/',
+  },
+  sponsor: {
+    '@type': 'Organization',
+    name: 'Ducati Desmoteam',
+    url: 'https://www.ducati.com/',
+  },
+  athlete: athletes.map((name) => ({
+    '@type': 'Person',
+    name,
+    memberOf: { '@id': `${siteOrigin}/#team` },
+  })),
+  sameAs: ['https://www.facebook.com/drizbikers3000'],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(sportsTeamLd)} />
