@@ -39,7 +39,7 @@ const nextUrl = page.currentPage < page.lastPage ? pageUrl(page.currentPage + 1)
   </div>
 
   <ul class="grid gap-4 sm:grid-cols-2">
-    {posts.map((post) => (
+    {posts.map((post: any) => (
       <li>
         <PostCard
           title={post.data.title}

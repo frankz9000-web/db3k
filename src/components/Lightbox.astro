@@ -45,24 +45,31 @@ const lightboxHTML = `
     const CAPTION_SELECTOR = 'alt'; // Where to get caption from (alt, title, data-caption)
     // =============================
 
-    const lb = document.getElementById('db3k-lightbox');
+    const lb = document.getElementById('db3k-lightbox')!;
     if (!lb) return; // Already initialized or not rendered
 
-    const content = document.getElementById('db3k-lightbox-content');
-    const prevBtn = document.getElementById('db3k-lightbox-prev');
-    const nextBtn = document.getElementById('db3k-lightbox-next');
-    const closeBtn = document.getElementById('db3k-lightbox-close');
-    const counter = document.getElementById('db3k-lightbox-counter');
-    const caption = document.getElementById('db3k-lightbox-caption');
+    const content = document.getElementById('db3k-lightbox-content')!;
+    const prevBtn = document.getElementById('db3k-lightbox-prev')!;
+    const nextBtn = document.getElementById('db3k-lightbox-next')!;
+    const closeBtn = document.getElementById('db3k-lightbox-close')!;
+    const counter = document.getElementById('db3k-lightbox-counter')!;
+    const caption = document.getElementById('db3k-lightbox-caption')!;
 
-    let images = [];
+    interface LightboxItem {
+      src: string;
+      isVideo: boolean;
+      caption: string;
+      element: HTMLImageElement;
+      index: number;
+    }
+    let images: LightboxItem[] = [];
     let currentIndex = -1;
     let touchStartX = 0;
 
     // --- Build image list from DOM ---
     function buildImageList() {
-      const imgs = document.querySelectorAll(SELECTOR);
-      images = Array.from(imgs).map((img, idx) => {
+      const imgs = document.querySelectorAll<HTMLImageElement>(SELECTOR);
+      images = Array.from(imgs).map((img, idx): LightboxItem | null => {
         // Skip if already part of a video poster or decorative
         if (img.closest('video')) return null;
         if (img.dataset.lightboxIgnore === 'true') return null;
@@ -88,11 +95,11 @@ const lightboxHTML = `
           element: img,
           index: idx,
         };
-      }).filter(Boolean);
+      }).filter((x): x is LightboxItem => x !== null);
     }
 
     // --- Open lightbox ---
-    function open(index) {
+    function open(index: number) {
       if (images.length === 0) return;
       currentIndex = index;
       render();
@@ -160,8 +167,9 @@ const lightboxHTML = `
     }
 
     // --- Event listeners ---
-    function onClick(e) {
-      const img = e.target.closest(SELECTOR);
+    function onClick(e: MouseEvent) {
+      const target = e.target as HTMLElement | null;
+      const img = target?.closest(SELECTOR) as HTMLImageElement | null;
       if (!img) return;
       // Skip if inside video
       if (img.closest('video')) return;
@@ -173,7 +181,7 @@ const lightboxHTML = `
       if (idx >= 0) open(idx);
     }
 
-    function onKeyDown(e) {
+    function onKeyDown(e: KeyboardEvent) {
       if (!lb.classList.contains('open')) return;
       switch (e.key) {
         case 'Escape': close(); break;
@@ -182,11 +190,11 @@ const lightboxHTML = `
       }
     }
 
-    function onTouchStart(e) {
+    function onTouchStart(e: TouchEvent) {
       touchStartX = e.changedTouches[0].clientX;
     }
 
-    function onTouchEnd(e) {
+    function onTouchEnd(e: TouchEvent) {
       if (touchStartX === 0) return;
       const diff = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(diff) > 50) {
@@ -219,6 +227,6 @@ const lightboxHTML = `
     buildImageList();
 
     // Expose for manual trigger if needed
-    window.db3kLightbox = { open, close, prev, next };
+    (window as any).db3kLightbox = { open, close, prev, next };
   })();
 </script>

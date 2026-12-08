@@ -18,7 +18,7 @@ export async function getStaticPaths({ paginate }: any) {
   );
 }
 
-const { page } = Astro.props;
+const { page } = Astro.props as any;
 ---
 
 <Layout title={`Pillole — pagina ${page.currentPage}`}>

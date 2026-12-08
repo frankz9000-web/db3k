@@ -19,7 +19,8 @@ const formatDate = new Intl.DateTimeFormat('it-IT', {
   year: 'numeric',
 });
 
-const nFotos = media?.photos.length ?? 0;
+const photos = media?.photos ?? [];
+const nFotos = photos.length;
 ---
 
 <article class="group surface-card overflow-hidden">
@@ -50,7 +51,7 @@ const nFotos = media?.photos.length ?? 0;
     </div>
   ) : nFotos >= 2 ? (
     <div class={`preview-anim media-slideshow sl-${Math.min(nFotos, 3)} aspect-[16/10] bg-surface-elev`}>
-      {media.photos.map((src) => (
+      {photos.map((src) => (
         <img src={src} alt={title} loading="lazy" />
       ))}
       <span class="badge-live">
@@ -60,7 +61,7 @@ const nFotos = media?.photos.length ?? 0;
     </div>
   ) : nFotos === 1 ? (
     <div class="preview-anim aspect-[16/10] bg-surface-elev">
-      <img src={media.photos[0]} alt={title} loading="lazy" class="kb-img" />
+      <img src={photos[0]} alt={title} loading="lazy" class="kb-img" />
       <span class="badge-live">
         <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-ducati"></span>
         1 foto

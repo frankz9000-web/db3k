@@ -125,3 +125,7 @@ fb_single_post.json
 # Area di lavoro locale (export/quarantena)
 archive/
 .scratch/
+
+# Cloudflare Pages dev secrets (MAI committare)
+.dev.vars
+.dev.vars.*
