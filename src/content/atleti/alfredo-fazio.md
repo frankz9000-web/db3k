@@ -1,7 +1,7 @@
 ---
 name: "Alfredo Fazio"
 role: "allrounder"
-category: "master"
+category: "uomini"
 bio: "Atleta all-round della ASD DRIZ BIKERS 3000, Master 2. Originario di Catania, vive a Dubai; ha studiato all'Università degli Studi di Catania."
 birthYear: 1991
 palmares: []

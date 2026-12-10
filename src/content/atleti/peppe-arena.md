@@ -1,7 +1,7 @@
 ---
 name: "Peppe Arena"
 role: "gregario"
-category: "master"
+category: "uomini"
 bio: "Atleta della ASD DRIZ BIKERS 3000, di Catania. Nato il 17 marzo 1977. Di professione operaio verniciatore (carrozziere) ad Acireale."
 photo: "/fb/atleti/peppe-arena.jpg"
 birthYear: 1977

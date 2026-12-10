@@ -1,7 +1,7 @@
 ---
 name: "Domenico Bonanno"
 role: "sempre-verde"
-category: "master"
+category: "uomini"
 bio: "Atleta della ASD DRIZ BIKERS 3000, conosciuto come “Sempre Verde”. Categoria Master 6 (55–59 anni)."
 birthYear: 1971
 photo: "/fb/atleti/domenico-bonanno.jpg"
