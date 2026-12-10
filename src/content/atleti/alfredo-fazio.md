@@ -3,6 +3,7 @@ name: "Alfredo Fazio"
 role: "allrounder"
 category: "master"
 bio: "Atleta all-round della ASD DRIZ BIKERS 3000, Master 2. Originario di Catania, vive a Dubai; ha studiato all'Università degli Studi di Catania."
+birthYear: 1991
 palmares: []
 photo: "/fb/atleti/alfredo-fazio.jpg"
 social:
@@ -25,6 +26,9 @@ order: 999
 
 ## Palmarès
 Da aggiornare quando emergono risultati verificabili.
+
+## Squadra
+**ASD DRIZ BIKERS 3000** — Associazione Sportiva Dilettantistica registrata CONI (San Giovanni la Punta, CT), affiliata FCI. Discipline praticate: MTB, strada, ciclocross, cicloturismo, pista. Presidente: Rosario Di Como.
 
 ## Contatti
 
