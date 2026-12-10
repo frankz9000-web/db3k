@@ -22,7 +22,7 @@ order: 3
 Atleta **ASD DRIZ BIKERS 3000** di Catania. **Soprannominato "Il Pirata"**, pedala con passione nelle discipline MTB e strada da oltre 30 anni.
 
 ## Profilo
-- **Data di nascita**: 15 aprile 1976 (Master 6)
+- **Data di nascita**: 15 aprile 1976 (Master 5)
 - **Residenza**: Catania, Sicilia
 - **Ruolo lavorativo**: Capo Aiutante
 - **Affiliazioni**: Guardia Costiera, ITN Duca Degli Abruzzi

@@ -25,6 +25,7 @@ order: 999
 - **Data di nascita**: 18 novembre 1989
 - **Residenza**: Sortino (SR)
 - **Istruzione**: ITIS Augusta — diploma nel 2008
+- **Categoria**: Master 2 (FCI)
 
 ## Palmarès
 - 1° assoluto — XC Race di Marcorengo (aprile 2026)

@@ -29,7 +29,7 @@ Ciclista amatoriale di **Aci Catena (CT)**, coltiva la passione per le due ruote
 ## Note
 > "Una leggenda del ciclismo amatoriale Acese!" — dal suo profilo Facebook
 
-Categoria Master: M1 (nato 1987). Nessun palmares agonistico registrato.
+Categoria Master: M2 (nato 1987). Nessun palmares agonistico registrato.
 
 ## Contatti
 - **Facebook**: [profile.php?id=100010563729811](https://www.facebook.com/profile.php?id=100010563729811)
