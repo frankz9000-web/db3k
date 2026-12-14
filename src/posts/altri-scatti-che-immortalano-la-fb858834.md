@@ -1,12 +1,14 @@
 ---
 title: "Altri scatti che immortalano La Liberty Granfondo by DB3K \ud83d\ude09\ud83c\udfc6"
 pubDate: 2026-09-08T09:13:54Z
-description: "Altri scatti che immortalano La Liberty Granfondo by DB3K \ud83d\ude09\ud83c\udfc6"
+description: "Galleria di scatti dalla Liberty Granfondo by DB3K: gareggiatori, atmosfera e dettagli della gara organizzata con i colori DB3K."
 tags: ["db3k", "gare"]
 image: "/fb/altri-scatti-che-immortalano-la-fb858834/foto-01.jpg"
 ---
 
-Altri scatti che immortalano La Liberty Granfondo by DB3K 😉🏆
+Altri scatti che immortalano la Liberty Granfondo by DB3K 😉🏆
+
+Una galleria dalla Liberty Granfondo by DB3K: dettagli di gara, sguardi concentrati e festeggiamenti del team — i momenti che hanno fatto quella giornata.
 
 ![](/fb/altri-scatti-che-immortalano-la-fb858834/foto-01.jpg)
 
