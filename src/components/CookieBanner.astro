@@ -1,0 +1,194 @@
+---
+interface Props {}
+---
+
+<script>
+  const CONSENT_KEY = 'db3k_cookie_consent';
+  const CONSENT_VERSION = '1';
+
+  function getConsent() {
+    try {
+      const raw = localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed.version !== CONSENT_VERSION) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveConsent(ads: boolean) {
+    const payload = { version: CONSENT_VERSION, ads, timestamp: Date.now() };
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(payload));
+  }
+
+  function loadAdSense() {
+    if (document.getElementById('adsbygoogle-script')) return;
+    const s = document.createElement('script');
+    s.id = 'adsbygoogle-script';
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168473480517499';
+    s.crossOrigin = 'anonymous';
+    document.head.appendChild(s);
+  }
+
+  function toggleSettings(show: boolean) {
+    const main = document.getElementById('banner-main');
+    const settings = document.getElementById('banner-settings');
+    if (!main || !settings) return;
+    if (show) {
+      main.classList.add('hidden');
+      settings.classList.remove('hidden');
+    } else {
+      settings.classList.add('hidden');
+      main.classList.remove('hidden');
+    }
+  }
+
+  function init() {
+    const consent = getConsent();
+    const banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    if (consent) {
+      banner.style.display = 'none';
+      if (consent.ads) {
+        loadAdSense();
+      }
+      return;
+    }
+
+    banner.style.display = 'block';
+
+    document.getElementById('btn-accept-all')?.addEventListener('click', () => {
+      saveConsent(true);
+      loadAdSense();
+      banner.style.display = 'none';
+    });
+
+    document.getElementById('btn-reject-ads')?.addEventListener('click', () => {
+      saveConsent(false);
+      banner.style.display = 'none';
+    });
+
+    document.getElementById('btn-customize')?.addEventListener('click', () => toggleSettings(true));
+
+    document.getElementById('btn-back')?.addEventListener('click', () => toggleSettings(false));
+
+    document.getElementById('btn-save-settings')?.addEventListener('click', () => {
+      const adsEl = document.getElementById('cb-ads') as HTMLInputElement | null;
+      const ads = adsEl ? adsEl.checked : false;
+      saveConsent(ads);
+      if (ads) loadAdSense();
+      banner.style.display = 'none';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+
+<div
+  id="cookie-banner"
+  class="fixed bottom-0 left-0 right-0 bg-zinc-900 text-zinc-100 p-4 md:p-6 z-[100] shadow-2xl border-t border-zinc-700"
+  style="display: none;"
+>
+  <!-- Vista principale -->
+  <div id="banner-main" class="max-w-2xl mx-auto space-y-4">
+    <div class="flex flex-col md:flex-row md:items-start gap-4">
+      <div class="flex-1">
+        <h3 class="text-lg font-bold text-white mb-1">Cookie</h3>
+        <p class="text-sm text-zinc-300 leading-relaxed">
+          Questo sito usa cookie tecnici necessari. Con il tuo consenso, usa anche cookie di terze parti per funzionalità aggiuntive e contenuti pertinenti.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2 md:ml-4">
+        <button
+          id="btn-accept-all"
+          class="w-full bg-ducati text-white px-6 py-3 text-sm font-bold rounded hover:bg-[#a00000] transition"
+        >
+          Accetta tutto
+        </button>
+        <button
+          id="btn-reject-ads"
+          class="w-full bg-transparent border border-zinc-600 text-zinc-200 px-6 py-3 text-sm font-bold rounded hover:bg-zinc-800 transition"
+        >
+          Solo necessari
+        </button>
+        <button
+          id="btn-customize"
+          class="w-full bg-transparent text-zinc-400 px-6 py-2 text-sm font-medium underline hover:text-white transition"
+        >
+          Personalizza
+        </button>
+      </div>
+    </div>
+    <p class="text-xs text-zinc-500 text-center">
+      <a href="/cookie-policy/" class="text-zinc-300 underline hover:text-white">Cookie Policy</a> ·
+      <a href="/privacy/" class="text-zinc-300 underline hover:text-white">Privacy Policy</a>
+    </p>
+  </div>
+
+  <!-- Vista personalizzazione (nascosta di default) -->
+  <div id="banner-settings" class="hidden max-w-2xl mx-auto space-y-4">
+    <div class="flex flex-col md:flex-row md:items-start gap-4">
+      <div class="flex-1">
+        <h3 class="text-lg font-bold text-white mb-1">Personalizza i consensi</h3>
+        <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+          Scegli quali categorie di cookie abilitare. I cookie tecnici sono necessari per il funzionamento del sito.
+        </p>
+
+        <div class="space-y-3">
+          <div class="flex items-start gap-3">
+            <input
+              type="checkbox"
+              id="cb-technical"
+              checked
+              disabled
+              class="mt-1 rounded border-zinc-600 text-ducati focus:ring-0"
+            />
+            <div>
+              <div class="font-semibold text-white">Cookie tecnici (necessari)</div>
+              <p class="text-xs text-zinc-400">
+                Necessari per il funzionamento del sito. Non possono essere disattivati.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <input
+              type="checkbox"
+              id="cb-ads"
+              class="mt-1 rounded border-zinc-600 text-ducati focus:ring-0"
+            />
+            <div>
+              <div class="font-semibold text-white">Cookie di terze parti</div>
+              <p class="text-xs text-zinc-400">
+                Consentono funzionalità aggiuntive e contenuti personalizzati da servizi esterni.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-4">
+          <button
+            id="btn-save-settings"
+            class="w-full bg-ducati text-white px-6 py-3 text-sm font-bold rounded hover:bg-[#a00000] transition"
+          >
+            Salva preferenze
+          </button>
+          <button
+            id="btn-back"
+            class="w-full bg-transparent text-zinc-400 px-6 py-2 text-sm font-medium underline hover:text-white transition"
+          >
+            Indietro
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="text-xs text-zinc-500 text-center">
+      <a href="/cookie-policy/" class="text-zinc-300 underline hover:text-white">Cookie Policy</a> ·
+      <a href="/privacy/" class="text-zinc-300 underline hover:text-white">Privacy Policy</a>
+    </p>
+  </div>
+</div>

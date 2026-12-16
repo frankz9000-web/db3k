@@ -1,6 +1,7 @@
 ---
 import '../styles/tailwind.css';
 import '../styles/lightbox.css';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   title?: string;
@@ -73,13 +74,6 @@ const nav = [
       inLanguage: "it-IT",
     })} />
 
-    <!-- Google AdSense -->
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168473480517499"
-      crossorigin="anonymous"
-    ></script>
-
     <slot name="head" />
   </head>
 
@@ -151,6 +145,8 @@ const nav = [
         })();
       })();
     </script>
+
+    <CookieBanner />
 
     <footer class="border-t border-lunar">
       <div class="mx-auto max-w-5xl px-6 py-8">
