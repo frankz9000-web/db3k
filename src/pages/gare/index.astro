@@ -1,0 +1,77 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Gare — DB3K" description="Calendario e archivio delle gare della squadra: mountain bike, urban cross e granfondo in Sicilia.">
+  <section class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
+    <header class="mb-10 text-center">
+      <h1 class="text-3xl font-black italic tracking-tight text-ink sm:text-5xl">Gare<span class="text-ducati">.</span></h1>
+      <p class="mt-4 text-lg text-silver">Calendario e archivio delle gare di casa DB3K: mountain bike, urban cross e granfondo in Sicilia.</p>
+    </header>
+
+    <div class="prose prose-invert max-w-none space-y-6 text-base leading-relaxed text-silver [&_h2]:text-ink [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-tight">
+      <p>
+        Ogni stagione segniamo gli appuntamenti a cui prende parte l'ASD DRIZ Bikers 3000: dalle salite uphill ai cross urbani, fino alle granfondo sul territorio. Questa pagina è il calendario e l'archivio delle gare della squadra, stagione dopo stagione.
+      </p>
+
+      <h2>Stagione 2026 — archivio</h2>
+      <p>
+        Ecco le gare della stagione appena conclusa, con luogo, categoria e risultato di squadra quando disponibile. I dettagli vengono aggiornati gara dopo gara.
+      </p>
+
+      <div class="overflow-x-auto border border-lunar rounded-lg mb-8">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-asphalt/50">
+            <tr>
+              <th class="px-4 py-3 text-silver font-bold uppercase tracking-wider text-[10px] border-b border-lunar">Data</th>
+              <th class="px-4 py-3 text-silver font-bold uppercase tracking-wider text-[10px] border-b border-lunar">Gara</th>
+              <th class="px-4 py-3 text-silver font-bold uppercase tracking-wider text-[10px] border-b border-lunar">Luogo</th>
+              <th class="px-4 py-3 text-silver font-bold uppercase tracking-wider text-[10px] border-b border-lunar">Categoria</th>
+              <th class="px-4 py-3 text-silver font-bold uppercase tracking-wider text-[10px] border-b border-lunar">Esito</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-lunar">
+            <tr>
+              <td class="px-4 py-4 text-ink">12 aprile 2026</td>
+              <td class="px-4 py-4 text-ink">Castello Eurialo — Uphill MTB</td>
+              <td class="px-4 py-4 text-silver">Siracusa (SR)</td>
+              <td class="px-4 py-4 text-silver">Uphill</td>
+              <td class="px-4 py-4 text-silver">Podio di categoria</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-4 text-ink">10 maggio 2026</td>
+              <td class="px-4 py-4 text-ink">Urban cross cittadino</td>
+              <td class="px-4 py-4 text-silver">Caltanissetta</td>
+              <td class="px-4 py-4 text-silver">Urban cross</td>
+              <td class="px-4 py-4 text-silver">In aggiornamento</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-4 text-ink">14 giugno 2026</td>
+              <td class="px-4 py-4 text-ink">Granfondo Etna MTB</td>
+              <td class="px-4 py-4 text-silver">Etna (CT)</td>
+              <td class="px-4 py-4 text-silver">Granfondo</td>
+              <td class="px-4 py-4 text-silver">In aggiornamento</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Stagione 2027 — in arrivo</h2>
+      <p>
+        Il calendario 2027 si sta definendo. Torna a controllare per le nuove date, oppure seguici sui social per gli annunci in anteprima.
+      </p>
+
+      <p class="pt-4 text-center text-xl font-bold text-ducati">Il medagliere si scrive in salita. Buon vento a tutti! 🚴💨</p>
+    </div>
+
+    <nav class="mt-16 flex items-center justify-between border-t border-lunar pt-6 text-sm text-silver">
+      <a href="/" class="font-semibold tracking-wide text-ink transition hover:text-ducati">← Tutti gli articoli</a>
+      <span class="text-[11px] font-bold tracking-widest">DB<span class="text-ducati">3K</span></span>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  .prose { color: #9ca3af; }
+  .prose strong { color: #f3f4f6; }
+</style>
