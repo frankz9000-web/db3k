@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts');
+const pillole = await getCollection('pillole');
+const atleti = await getCollection('atleti');
+---
+
+<Layout title="Storia — DB3K" description="Storia dell'ASD DRIZ Bikers 3000 e del blog DB3K: origini, evoluzione e metriche attuali.">
+  <section class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
+    <header class="mb-10 text-center">
+      <h1 class="text-3xl font-black italic tracking-tight text-ink sm:text-5xl">Storia<span class="text-ducati">.</span></h1>
+      <p class="mt-4 text-lg text-silver">Origini, evoluzione e stato attuale del blog DB3K e della squadra ASD DRIZ Bikers 3000.</p>
+    </header>
+
+    <div class="prose prose-invert max-w-none space-y-6 text-base leading-relaxed text-silver [&_h2]:text-ink [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-tight">
+      <p>
+        L'ASD DRIZ Bikers 3000 nasce a San Giovanni la Punta, in provincia di Catania, come associazione sportiva dilettantistica affiliata CONI e FCI (Federazione Ciclistica Italiana). Discipline principali: MTB, strada, ciclocross, cicloturismo e pista.
+      </p>
+      <p>
+        Il presidente è <strong>Rosario Di Como</strong>, il capitano è <strong>Pepito Chiarenza</strong> (Alessandro Chiarenza). Il colore brand è il <strong>Ducati Red</strong>, in omaggio al main sponsor Ducati Catania / Ducati Corse.
+      </p>
+
+      <h2>Il nostro sponsor principale</h2>
+      <p>
+        Il nostro sponsor principale è <strong>Ducati Desmoteam</strong>, la concessionaria ufficiale della Casa di Borgo Panigale ad Acireale (Catania): da lì arrivano le due ruote con cui affrontiamo asfalto, sterrato e salita. Non è un caso: anche la stessa Ducati ha scelto il ciclismo come terreno di gioco — nel 2018 è entrata nel mondo delle bici e oggi presenta gamme di bike road, gravel ed e-MTB ad alte prestazioni. Due passioni, una sola direzione.
+      </p>
+
+      <h2>Perché il blog DB3K</h2>
+      <p>
+        Per anni la squadra ha vissuto principalmente su Facebook (pagina `DrizBikers3000`). I post, le foto, i video e i resoconti di gara erano tutti intrappolati nella piattaforma social: difficili da cercare, non indicizzati su Google, soggetti alle regole e agli algoritmi di Meta.
+      </p>
+      <p>
+        Il blog <strong>DB3K — Diario di Bordo</strong> nasce dall'esigenza di avere un <strong>archivio proprio, indipendente e SEO-friendly</strong>, dove ogni gara, ogni uscita, ogni atleta e ogni sponsor abbia una pagina stabile che resta nel tempo.
+      </p>
+
+      <h2>L'evoluzione</h2>
+      <table class="min-w-full text-left text-sm">
+        <thead class="bg-asphalt/50">
+          <tr>
+            <th class="px-4 py-3 text-silver font-bold uppercase tracking-wider text-[10px] border-b border-lunar">Tappa</th>
+            <th class="px-4 py-3 text-silver font-bold uppercase tracking-wider text-[10px] border-b border-lunar">Cosa è successo</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-lunar">
+          <tr>
+            <td class="px-4 py-4 text-ink">Nascita squadra</td>
+            <td class="px-4 py-4 text-silver">ASD DRIZ Bikers 3000, San Giovanni la Punta (CT) — CONI, FCI</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-4 text-ink">Primi post FB</td>
+            <td class="px-4 py-4 text-silver">Resoconti gare, foto, reel sulla pagina DrizBikers3000</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-4 text-ink">Creazione blog DB3K</td>
+            <td class="px-4 py-4 text-silver">Astro SSG su Cloudflare Pages, URL <code class="font-mono">db3k-blog.pages.dev</code></td>
+          </tr>
+          <tr>
+            <td class="px-4 py-4 text-ink">Schede atleti</td>
+            <td class="px-4 py-4 text-silver">Profili pubblicati in `/atleti/` con ruolo, classe FCI, palmares</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-4 text-ink">Pagina /gare/</td>
+            <td class="px-4 py-4 text-silver">Calendario e archivio gare stagione 2026 + REC Race 2026-27 (live dal 16/12/2026)</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-4 text-ink">App Android v2.0</td>
+            <td class="px-4 py-4 text-silver">Kotlin/Compose WebView, package `com.db3k.blogapp`, APK firmato fino 2054</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-4 text-ink">Cookie Banner AdSense</td>
+            <td class="px-4 py-4 text-silver">Conformità GDPR/ePrivacy, script AdSense solo dopo consenso (16/12/2026)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Perché pedaliamo</h2>
+      <p>
+        Non si pedala solo per arrivare prima. Si pedala per sentire il vento sul viso, per l'alba che colora l'Etna di rosso mentre le ruote girano ancora nel buio, per la salita che ti toglie il fiato e la discesa che te lo restituisce tutto d'un colpo. La bici è fatica, sì, ma è anche libertà: libertà di scoprire strade nuove, di sfidare sé stessi, di scoprire che si può andare più in là di quanto si pensasse. Ogni uscita è un atto di volontà, ogni km percorso un piccolo orgoglio.
+      </p>
+      <p>
+        In sella non conta quanto sei veloce, conta che ci sei. Che non molli. Che sali fino in cima, anche quando le gambe dicono di fermarsi. Questa passione è il motore di tutto ciò che facciamo, gara dopo gara, uscita dopo uscita.
+      </p>
+
+      <h2>Il senso di gruppo</h2>
+      <p>
+        Qui non si va da soli. Nella DRIZ Bikers 3000 c'è una regola non scritta: <strong>nessuno resta indietro</strong>. Il gregario che tira nel vento, il compagno che aspetta in cima alla salita, chi ti passa una borraccia quando ne hai bisogno, chi ti incoraggia quando pensi di non farcela. La strada è più leggera quando la condividi.
+      </p>
+      <p>
+        Il senso di gruppo si vede nei piccoli gesti: nel tifo sul bordo strada, nelle risate dopo un'uscita sotto la pioggia, nelle cene di fine stagione, nel sostegno reciproco fuori dalla bici. La squadra non è solo chi indossa la stessa maglia, è chi ti dà una mano quando serve. È famiglia, è fiducia, è quel «forza» che ti spinge quando le forze finiscono.
+      </p>
+
+      <h2>Oggi</h2>
+      <p>
+        Il blog conta <strong>{posts.length} post</strong>, <strong>{pillole.length} pillole tecniche evergreen</strong>, <strong>{atleti.length} schede atleti</strong>, l'archivio gare <code class="font-mono">/gare/</code> e l'app nativa per Android.
+      </p>
+      <p>
+        Resta il diario di bordo della squadra, ma è anche una vetrina per sponsor, nuovi tesserati e chiunque voglia conoscere la storia del ciclismo MTB e strada nell'area etnea.
+      </p>
+
+      <p class="pt-4 text-center text-xl font-bold text-ducati">Il medagliere si scrive in salita. Buon vento a tutti! 🚴💨</p>
+    </div>
+
+    <nav class="mt-16 flex items-center justify-between border-t border-lunar pt-6 text-sm text-silver">
+      <a href="/" class="font-semibold tracking-wide text-ink transition hover:text-ducati">← Tutti gli articoli</a>
+      <span class="text-[11px] font-bold tracking-widest">DB<span class="text-ducati">3K</span></span>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  .prose { color: #9ca3af; }
+  .prose strong { color: #f3f4f6; }
+</style>
