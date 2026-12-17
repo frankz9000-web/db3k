@@ -1,16 +1,20 @@
 ---
-title: "La vecchia e la nuova maglia salutano il 2026"
-description: "👋 La vecchia e la nuova maglia DB3K si danno la mano per salutare il 2026: un anno di salite, fatica e vittorie che lascia il posto a una nuova stagione ancora più forte. Forza DB3K!"
+title: "La prima e l'ultima maglia salutano il 2026"
+description: "🏁 La prima maglia DB3K che ha attraversato il 2026 passa il testimone all'ultima: due colori, una sola passione, un anno che chiude a testa alta. Forza DB3K!"
 pubDate: 2026-12-17T20:00:00Z
 image: "/fb/vecchia-nuova-maglia-2026/poster.jpg"
 tags: ["reel", "video"]
 ---
 
-**👋 La vecchia e la nuova maglia salutano il 2026.**
+# 🏁 La prima e l'ultima maglia salutano il 2026
 
-Un anno intenso si chiude: sudore sulle salite, fango sulle ruote, vittorie sul podio e la stessa voglia di ripartire. Due maglie, una sola passione — quella della **DRIZ Bikers 3000** — che ci spinge a non mollare mai.
+Una ha portato il fango di gennaio, il sole di agosto e il freddo di dicembre. L'altra è pronta a calpestare l'asfalto del nuovo anno. Due maglie, un solo battito: quello della **DRIZ Bikers 3000**.
 
-Il 2026 va in archivio a testa alta. Il 2027 ci aspetta, e noi ci saremo. **Forza DB3K! 🚴💨**
+La prima saluta. L'ultima ascolta. Il testimone passa di mano — o meglio, di pedalata — e il 2026 lascia il posto a una stagione ancora più da vivere in sella.
+
+Sudore, salite, podi e compagni che aspettano in cima. Quest'anno è andato così, a testa alta.
+
+Il 2027 è già sulla griglia di partenza. E noi ci saremo. **Forza DB3K! 🚴💨**
 
 <a href="/fb/vecchia-nuova-maglia-2026/video.mp4" class="reel-preview" style="display:block;aspect-ratio:16/9;max-width:100%;position:relative;border-radius:8px;border:1px solid var(--lunar,#e2e8f0);overflow:hidden;background:#0f172a;">
   <img src="/fb/vecchia-nuova-maglia-2026/poster.jpg" alt="Anteprima video" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px;">
