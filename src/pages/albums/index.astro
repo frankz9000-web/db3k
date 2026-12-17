@@ -25,7 +25,7 @@ function dateLabel(d: Date): string {
     ) : (
       <div class="grid gap-4 sm:gap-5">
         {albumPosts.map((post) => (
-          <a href={`/posts/${post.id}`} class="group flex items-center gap-3 rounded-full border border-lunar bg-surface-elev py-2 pl-2 pr-4 transition hover:border-ducati/60">
+          <a href={`/posts/${post.id}/`} class="group flex items-center gap-3 rounded-full border border-lunar bg-surface-elev py-2 pl-2 pr-4 transition hover:border-ducati/60">
             <span class="preview-anim block h-11 w-11 shrink-0 overflow-hidden rounded-md border border-lunar bg-surface">
               {post.data.image
                 ? <img src={post.data.image} alt="" loading="lazy" class="kb-img" />
