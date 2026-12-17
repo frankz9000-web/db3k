@@ -1,6 +1,6 @@
 ---
 title: "10 anni di maglie: la prima e l'ultima salutano il 2026"
-description: "🏁 Dieci anni di maglie DB3K. La prima e l'ultima salutano il 2026 e aprono la festa per i 10 anni di attività nel 2027. Forza DB3K!"
+description: "🏁 Dieci anni di maglie DB3K, evolute fino al design DB3K-Ducati. La prima e l'ultima salutano il 2026 e aprono la festa per i 10 anni di attività nel 2027. Forza DB3K!"
 pubDate: 2026-12-17T20:00:00Z
 image: "/fb/vecchia-nuova-maglia-2026/poster.jpg"
 tags: ["reel", "video"]
@@ -8,7 +8,9 @@ tags: ["reel", "video"]
 
 # 🏁 10 anni di maglie: la prima e l'ultima salutano il 2026
 
-Dieci anni. Dieci stagioni di fango, sudore, vittorie e compagni che aspettano in cima. La prima maglia DB3K — nata nel 2016 — ha attraversato tutto questo 2026, e ora passa il testimone all'ultima. Due colori, un solo battito, un decennio di passione sulle ruote.
+Dieci anni. Dieci stagioni di fango, sudore, vittorie e compagni che aspettano in cima. La prima maglia DB3K — nata nel 2016 — ha attraversato tutto questo 2026, e ora passa il testimone all'ultima.
+
+In questi dieci anni le maglie si sono trasformate, evolute passo dopo passo fino a diventare quello che è oggi il design DB3K-Ducati: rosso, aggressivo, inconfondibile. Due colori, un solo battito, un decennio di passione sulle ruote.
 
 La prima saluta. L'ultima ascolta. Insieme chiudono un anno e aprono una festa: il 2027 sarà l'anno dei **10 anni di attività del DB3K**, e noi ci saremo, ancora più forti, ancora più uniti.
 
