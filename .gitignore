@@ -129,3 +129,9 @@ archive/
 # Cloudflare Pages dev secrets (MAI committare)
 .dev.vars
 .dev.vars.*
+
+# Root leftovers (non tracciare)
+/fb/
+/fb_album_photos.json
+/fb_ffx_imgs_all.json
+/fb_cover_url.txt
