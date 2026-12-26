@@ -36,7 +36,7 @@ export function getPostMedia(postId: string, publicDir: string, mediaDir?: strin
     .map(url);
 
   if (!video && photos.length === 0) {
-    const other = files.filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f)).slice(0, 3).map(url);
+    const other = files.filter((f) => /\.(jpg|jpeg|png|webp|avif)$/i.test(f)).slice(0, 3).map(url);
     return { photos: other };
   }
 
