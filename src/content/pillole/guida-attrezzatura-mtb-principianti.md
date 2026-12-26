@@ -3,6 +3,8 @@ title: "Attrezzatura essenziale per iniziare la MTB: la lista completa senza spr
 pubDate: 2026-01-12T09:00:00Z
 description: "Dalla bici al zainetto dei attrezzi: cosa serve davvero per iniziare la mountain bike, cosa può aspettare e dove conviene spendere di più."
 tags: ["MTB", "attrezzatura", "principianti", "guida all'acquisto", "sicurezza"]
+category: "attrezzatura"
+emoji: "🎒"
 ---
 
 Vuoi iniziare la mountain bike ma non sai da dove partire tra decine di gadgets? Questa è la lista che daremmo a un amico che ci chiede consigli: prima le indispensabili, poi gli optional che aspettano, infine dove conviene spendere e dove no.

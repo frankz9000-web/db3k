@@ -1,8 +1,10 @@
 ---
-title: "Come scegliere le gomme da MTB: guida completa adatterrain, misura e pressioni"
+title: "Come scegliere le gomme da MTB: guida completa su terreno, misura e pressioni"
 pubDate: 2026-01-05T09:00:00Z
 description: "Larghezza, battistrada, mescola e pressioni: una guida pratica per scegliere le gomme giuste per la tua MTB, dal fondo cementato ai sentieri fangosi."
 tags: ["MTB", "attrezzatura", "gomme", "manutenzione", "guida all'acquisto"]
+category: "attrezzatura"
+emoji: "🛞"
 ---
 
 La scelta delle gomme è una delle decisioni più importanti per chi pratica mountain bike: incidono su aderenza, comfort, velocità e sicurezza. In questa guida spieghiamo, con le parole di chi macina chilometri sui sentieri siciliani, come orientarsi tra le tante opzioni in commercio.

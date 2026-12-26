@@ -3,6 +3,8 @@ title: "Casco da MTB: come scegliere quello giusto e quando va sostituito"
 pubDate: 2026-01-08T09:00:00Z
 description: "Certificazioni, ventilazione, vestibilità e scadenza: tutto quello che serve sapere per comprare un casco da mountain bike in sicurezza e senza sprechi."
 tags: ["MTB", "sicurezza", "attrezzatura", "casco", "guida all'acquisto"]
+category: "sicurezza"
+emoji: "⛑️"
 ---
 
 Il casco è l'unico equipaggiamento tra te e una trauma cranico. Ebbene è anche l'accessorio su cui si spende meno e su cui vale la pena leggere con attenzione prima di comprare. In questa guida spieghiamo come scegliere un casco da MTB adeguato e, soprattutto, quando è ora di cambiarlo.
