@@ -13,7 +13,7 @@ La scelta delle gomme è una delle decisioni più importanti per chi pratica mou
 
 La larghezza si misura in pollici (2.20", 2.40", 2.60" e oltre) ed è il primo fattore da considerare:
 
-- **2.00" – 2.25"**: gomme scorrevoli sul fondo compatto e sull'asfalto, ideali per chi fa molti km su strade bianche. In cambio, meno aderenza sui sentoni morbosi.
+- **2.00" – 2.25"**: gomme scorrevoli sul fondo compatto e sull'asfalto, ideali per chi fa molti km su strade bianche. In cambio, meno aderenza sui sentieri morbidi.
 - **2.35" – 2.50"**: il compromesso migliore per la maggior parte dei rider. Buono rotolamento e aderenza sufficiente su misto.
 - **2.60" e oltre**: per chi affronta fango, ghiaia e tecnica. Più comfort e controllo, ma più attrito e peso.
 
@@ -21,7 +21,7 @@ Un consiglio pratico della nostra squadra: se pedali soprattutto su sterrato bat
 
 ## Il battistrada: leggere il disegno
 
-Il disegno del battistrada racconta molto sulla.destination della gomma:
+Il disegno del battistrada racconta molto sulla destinazione d'uso della gomma:
 
 - **Tacchetti bassi e fitti** (filettanti): rotolamento veloce su asciutto e compatto.
 - **Tacchetti alti e distanziati** (aggressivi): smaltimento del fango e aderenza su fondo molle.
@@ -52,6 +52,16 @@ Ricorda: meno pressione significa più aderenza ma più rischio di pizzichi in c
 2. **Quanto pesi?** Peso + pressione coerenti (tabella sopra).
 3. **Budget?** Una gomma di fascia media ben scelta batte una top di gamma sbagliata.
 4. **Tubeless o camera d'aria?** Il tubeless regala comfort e minor rischio forature, ma richiede ruote dedicate.
+
+## Il nostro consiglio: il copertone Maxxis Ikon
+
+Tra i copertoni che usiamo e consigliamo c'è il **Maxxis Ikon**: tubeless, mescola a doppio composto e costruzione rinforzata TR. Ottimo rotolamento sul compatto e aderenza sufficiente sul misto — esattamente il compromesso che ho descritto sopra per la maggior parte dei rider.
+
+👉 [Guarda il Maxxis Ikon su Amazon](https://link.amazon/B05bxHu0S)
+
+---
+
+*In qualità di Affiliato Amazon, potremmo ricevere un guadagno dagli acquisti idonei effettuati tramite i link presenti in questa pagina, senza costi aggiuntivi per te.*
 
 ## In sintesi
 
