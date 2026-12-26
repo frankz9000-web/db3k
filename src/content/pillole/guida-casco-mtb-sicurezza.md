@@ -61,6 +61,16 @@ Un casco caduto da un muro e "sembrato illeso" va buttato: costa meno di un rico
 4. **Taglia corretta**: misura la circonferenza cranica (le tabelle taglie sono su tutte le schede prodotto);
 5. **Budget**: un casco di fascia media certificata è meglio di uno economico senza certificazioni chiare.
 
+## Il nostro consiglio: il casco ABUS MoDrop
+
+Tra i caschi che usiamo e consigliamo c'è l'**ABUS MoDrop**: calotta in-mold (EPS + policarbonato), 14 prese d'aria con rete antimosche, visiera regolabile e sistema di regolazione Zoom Ace MTB — anche compatibile con codino. Le recensioni degli utenti su Amazon lo votano in media 4,6 stelle su 5.
+
+👉 [Guarda l'ABUS MoDrop su Amazon](https://link.amazon/B06BMgUsV)
+
+---
+
+*In qualità di Affiliato Amazon, potremmo ricevere un guadagno dagli acquisti idonei effettuati tramite i link presenti in questa pagina, senza costi aggiuntivi per te.*
+
 ## In sintesi
 
 Non serve spendere cifre folli: serve un casco **certificato, ben vestito e in buona condizioni**. Se il tuo ha più di tre anni o ha preso un colpo importante, sostituiscilo senza esitare — è l'investimento più importante che puoi fare per la tua sicurezza sui sentieri.
